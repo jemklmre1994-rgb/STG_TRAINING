@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survey Scripting Training Workflow 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--panel:#fff;--ink:#11283b;--mute:#566877;--line:#d3dde4;--acc:#0f766e;--acc-soft:#d9efeb;--pro:#b45309;--pro-soft:#fdf0dc;--code:#e6edf2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--panel:#15252f;--ink:#e3edf3;--mute:#98adbb;--line:#27404f;--acc:#4fd1c0;--acc-soft:#14393a;--pro:#f0a54a;--pro-soft:#3a2a14;--code:#1d3340}}
+:root[data-theme="dark"]{--bg:#0e1a24;--panel:#15252f;--ink:#e3edf3;--mute:#98adbb;--line:#27404f;--acc:#4fd1c0;--acc-soft:#14393a;--pro:#f0a54a;--pro-soft:#3a2a14;--code:#1d3340}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:52ch}
+.total{min-width:260px;flex:1 1 260px;max-width:360px}
+.total b{font-size:1.5rem;font-weight:600}
+.total span{color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.app{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;max-height:calc(100vh - 24px);overflow:auto}
+.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:2px 8px;width:100%;padding:8px 10px;border-radius:6px;border-left:4px solid var(--line)}
+.rail button:hover{background:var(--panel)}
+.rail button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.rail button[aria-current="true"]{background:var(--panel);border-left-color:var(--acc)}
+.rail .no{font-weight:600;color:var(--mute);font-size:.85rem;padding-top:1px}
+.rail .tt{font-size:.9rem;line-height:1.3;font-weight:500}
+.rail .hb{grid-column:2;height:4px;border-radius:2px;background:var(--line);margin-top:4px;position:relative}
+.rail .hb i{position:absolute;left:0;top:0;bottom:0;background:var(--mute);border-radius:2px;opacity:.55}
+.rail .done .no::after{content:" ✓";color:var(--acc)}
+.rail .done{border-left-color:var(--acc)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}
+.pane h2{margin:0;font-size:1.5rem;line-height:1.25;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:10px 0 20px;color:var(--mute);font-size:.95rem}
+.meta b{color:var(--ink)}
+.btn{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--acc);background:transparent;color:var(--acc);padding:6px 14px;border-radius:6px}
+.btn:hover{background:var(--acc-soft)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn.on{background:var(--acc);color:var(--bg)}
+h3{font-size:1.05rem;margin:24px 0 8px;font-weight:600}
+ol.flow{list-style:none;counter-reset:s;margin:0;padding:0 0 0 0}
+ol.flow>li{counter-increment:s;position:relative;padding:2px 0 14px 40px}
+ol.flow>li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:600;font-size:.85rem;display:grid;place-items:center}
+ol.flow>li::after{content:"";position:absolute;left:12px;top:30px;bottom:2px;width:2px;background:var(--line)}
+ol.flow>li:last-child::after{display:none}
+ul.pro{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.pro>li{background:var(--pro-soft);border-left:4px solid var(--pro);padding:10px 14px;border-radius:0 6px 6px 0}
+ul.pro strong{color:var(--pro)}
+ul.sub{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:.95rem}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ops div{background:var(--code);border-radius:6px;padding:8px 10px;font-size:.9rem}
+.ops code{background:none;padding:0;font-weight:500;color:var(--acc);margin-right:6px}
+.search{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+.search:focus-visible{outline:2px solid var(--acc)}
+.fn{border-top:1px solid var(--line);padding:10px 0}
+.fn .sig{display:block;overflow-x:auto;white-space:nowrap}
+.fn p{margin:4px 0 0;color:var(--mute);font-size:.93rem}
+.grp{font-weight:600;margin:16px 0 0;color:var(--acc)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;min-width:260px}
+td,th{padding:6px 16px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ov div{background:var(--code);border-radius:8px;padding:12px 14px;font-size:.92rem}
+.ov b{display:block;margin-bottom:2px;color:var(--acc)}
+.ovn{font-size:.82rem;color:var(--mute);margin:8px 0 0}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.adv{margin-top:20px;background:var(--code);border-radius:8px;padding:12px 16px}
+.fig{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.fig .tb{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--code);border-bottom:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+.fig .tb i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.fig .tb b{margin-left:6px;font-weight:500}
+.fig .bd{padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fig .ch{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 10px;font-size:.85rem}
+.fig .ch.a{border-color:var(--acc);color:var(--acc);font-weight:500}
+.fig .ch.p{border-color:var(--pro);background:var(--pro-soft)}
+.fig button.ch{font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer}
+.fig button.ch:hover{border-color:var(--acc)}
+.fig button.ch:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fig button.ch[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.fig .def{width:100%;margin:4px 0 0;padding:10px 14px;background:var(--panel);border-left:4px solid var(--acc);border-radius:0 6px 6px 0;font-size:.93rem}
+.fig .def p{margin:0}
+.fig .def p+p{margin-top:6px;color:var(--mute)}
+.fig .ar{color:var(--mute)}
+.fig pre{margin:0;width:100%;overflow-x:auto;font:400 .82rem/1.6 "IBM Plex Mono",ui-monospace,monospace}
+.fig .ph{display:grid;place-items:center;border:1px dashed var(--mute);border-radius:4px;color:var(--mute);font-size:.72rem;background:var(--panel)}
+.fig .wv{display:flex;align-items:center;gap:3px;height:36px}
+.fig .wv i{width:4px;background:var(--acc);border-radius:2px}
+.fig .qb{height:10px;border-radius:5px;background:var(--line);flex:1 1 140px;min-width:100px;overflow:hidden}
+.fig .qb i{display:block;height:100%;background:var(--acc)}
+.fig figcaption{font-size:.75rem;color:var(--mute);padding:6px 12px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+.app{grid-template-columns:1fr}
+.rail{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px;gap:6px}
+.rail li{flex:0 0 170px}
+.rail button{background:var(--panel);height:100%}
+.pane{padding:18px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>Survey scripting training workflow</h1>
+<p>Thirteen stages from a blank Studio project to a live survey, followed by the advanced track. Pick a stage to see its steps and the protocols to follow.</p>
+</div>
+<div class="total"><b id="hrs">0</b> <span>of 120 hours · <span id="dys">0</span> of 15 days complete</span><div class="bar"><i id="fill"></i></div></div>
+</header>
+<div class="app">
+<ul class="rail" id="rail" aria-label="Training stages"></ul>
+<main class="pane" id="pane" aria-live="polite"></main>
+</div>
+</div>
+<script>
+var OPS=[["&&","AND"],["||","OR"],["!","NOT"],["==","Equals"],[">","Greater than"],[">=","Greater than or equals"],["<","Less than"],["<=","Less than or equals"],["!=","Not equals"],["+","Add"],["-","Subtract"],["/","Divide"],["*","Multiply"]];
+var FN=[
+["Retrieve answers","Equals(Int32 inQuesIdx, object inValue)","Mainly for single choice. True if the answer to the question is inValue."],
+["Retrieve answers","Contains(Int32 inQuesIdx, object inValue)","Mainly for multiple selection. True if the value was selected as one of the answers."],
+["Retrieve answers","ContainsOneOf(int inQuesIdx, params object[] inValues)","Mainly for multiple selection. True if at least one of the values is selected."],
+["Retrieve answers","Answer(Int32 inQuesIdx)","Returns the answer of a question with one answer: open ended, single choice, numeric."],
+["Retrieve answers","AnswerChoice(Int32 inQuesIdx, Int32 inChoiceIdx)","Single choice grid and numeric choice grid. Returns the index (single choice grid) or text (numeric grid) coded for inChoiceIdx."],
+["Retrieve answers","ContainsChoice(Int32 inQuesIdx, Int32 inTopicIndex, object inValue)","Single and multiple selection grids. True if the value was selected in a specific topic."],
+["Retrieve answers","SelectedAnswerText(int inQuesIdx, bool inUseOtherSpecText)","Returns the text of the answer coded in the question."],
+["Retrieve answers","AdditionalAnswerText(int inQuesIdx, String inAnswerIdentifier)","Returns the extra text typed into an “Other specify” answer."],
+["Set answers and topics","SetAnswerText(Int32 inQuesIdx, Int32 inAnswerIdx, string inText)","Multi/single mention. Changes the header text of an answer."],
+["Set answers and topics","SetTopicText(Int32 inQuesIdx, Int32 inTopicIdx, string inText)","Grid questions only. Changes the header text of a topic."],
+["Set answers and topics","SetAnswer(Int32 inQuesIdx, Dvar[] inValues)","All question types. Sets the answer value or values in the question."],
+["Set answers and topics","dblSetSpecificAnswer(Int32 inQ, Int32 inAnswerIndex, bool inChecked)","Sets the answer with the value you enter."],
+["Filtering","FilterAnswersByAnswers(Int32 inTargetQuesIdx, Int32[] inSourceIndices)","Hides or shows the answers selected in the source question."],
+["Filtering","FilterAnswersByTopics(Int32 inTargetQuesIdx, Int32 inSourceIdx, Int32[] inValues)","Hides or shows answers whose matching topic (by index) has one of the values."],
+["Filtering","FilterTopicsByAnswers(Int32 inTargetQuesIdx, Int32[] inSourceIndices)","Hides or shows topics whose matching answers are selected in the source question."],
+["Filtering","FilterTopicsByTopics(Int32 inTargetQuesIdx, Int32 inSourceIdx, Int32[] inValues)","Hides or shows topics whose matching topic in a single choice grid, matrix or counter has one of the values."],
+["Filtering","SetAnswerVisible(Int32 inQuesIdx, bool inShow)","Hides or shows the answers in a question."],
+["Filtering","SetTopicVisible(Int32 inQuesIdx, bool inShow)","Hides or shows the topics in a question."],
+["Text piping","SetText(Int32 inQuesIdx, string inText)","All question types. Changes the body text of a question. Piping placeholder: {0}"],
+["Text piping","SetTextFormat(Int32 inQuesIdx, Dvar[] inValues)","Pipes values into one or more placeholders in the question body."],
+["Text piping","SetAnswerTextFormat(Int32 inQuesIdx, Int32 inAnswerIdx, Dvar[] inValues)","Multi/single mention. Pipes values into placeholders in an answer."],
+["Text piping","SetTopicTextFormat(Int32 inQuesIdx, Int32 inTopicrIdx, Dvar[] inValues)","Grid questions only. Pipes values into placeholders in a topic."]
+];
+var S=[
+{n:"I",t:"STG overview and questionnaire types",h:1,steps:["Read the SurveyToGo (STG) overview below.","Learn the questionnaire types: UAI, Concept-Product and others."],ov:"SurveyToGo (STG) is Dooblo’s mobile survey platform for fieldwork. You build surveys in Studio and run them as face-to-face (CAPI), online (CAWI) or phone (CATI) interviews, offline or online, with the data exported for DP."},
+{n:"II",t:"Layout and plotting",h:24,steps:["Open Studio and log in with your Studio credentials.","Go to Customers & Projects and create a new project.","Add questions. Learn the question types in STG and when each is usually used.","Add answer options or topics: one by one, by copy-paste from the questionnaire, or as an answer scale (a list reused across questions)."],
+pro:[
+["Several programs in one project","For projects with several programs (scr, main, recall and so on), always include the respondent’s name beside the serial so data matches easily."],
+["Variable naming","Start with a letter. No spaces or tabs. No special characters. Use only letters, numbers and underscores (_)."],
+["Factuals and consent","Add the factuals and consent template. Refer to the Factuals template."],
+["Text formatting","Question label: ALL CAPS in blue. Question spiel: regular font. Instructions to FI: blue. Other special instructions: red."],
+["Dummy variables","Label answer holders clearly for DP. For example, name it TOTAL AWARE, never just “Answer holder”."],
+["Single choice","Remove the “auto advance” setting. You can also do this in Edit Question Props."],
+["Multi choice","Set to export as a single data column. You can also do this in Edit Question Props."],
+["Spontaneous TOM and other mentions","Do not use a verbatim question type. Render it like aided awareness, with listed options. The respondent answers spontaneously and the FI inputs answers from the list. Provide an “other” option. Add: NOTE TO FI: DO NOT SHOW LIST / DO NOT READ OUT."],
+["Consent in Cebuano or Hiligaynon","Edit the link in the consent spiel when the survey has another language. Cebuano: bit.ly/psrc-privacy-cebuano. Hiligaynon: bit.ly/psrc-privacy-hiligaynon."],
+["Special codes in numeric questions","Use a special code such as 99, 999 or 9999 so it never overlaps a real answer. STG defaults to starting at code 1."],
+["Answer lists with DK or Refused","If the list is read or shown to the respondent, display DK and Refused as “--”."],
+["Adding answer options in tracking or production surveys","Do not insert extra options and do not use “Multiple UPDATE”. Use “Multiple ADD” so indexes stay aligned across all waves."],
+["Data preload","Add answer holder variables for any data to be preloaded."]]},
+{n:"III",t:"Filtering and routing",h:40,ref:1,steps:["Learn the basic scripting operators.","Add rules and scripts: entrance rule, validation rule, jump rule.","Retrieve answers and topics with the functions below.","Set answers and topics, filter, and pipe text."]},
+{n:"IV",t:"Randomization",h:16,steps:["Randomize sub-chapters.","Randomize questions.","Randomize topics or answers.","Randomize iterations.","Choose how to implement it: random order decided by the system, or given order based on your own logic."],
+pro:[["Max number of brands to ask","When brands are picked at random (for example max 3), follow the selection and prioritization conditions in the questionnaire, such as priority brands first, then other brands."],["Randomized brand asked (max 2, max 3 and so on)","If the brand or category list is long, do not loop as a scale. Set max iterations instead so the exported data is not a fixed column structure. Reference project: network cva."]]},
+{n:"V",t:"Stimulus materials and showcards",h:2,steps:["Attach or embed stimulus materials.","Resize the pictures."],
+pro:[["Image sizes","Answer option or stub images: 200–250 pixels. Concept board: 500–700 pixels. Resize one sample first and test how it looks, then resize the rest. A concept board should fit the screen automatically. Answer-option images should not be too small or too large."]]},
+{n:"VI",t:"Programming iterations and loops",h:16,steps:["Loop X times according to a numeric question.","Loop X times according to a multi select question."]},
+{n:"VII",t:"Test credentials and comments link",h:1,steps:["Create test credentials.","Send the test credentials and comments link."],pro:[["Recipients","Always check that recipients are complete before sending: DP, Field and Accounts."]]},
+{n:"VIII",t:"Editing comments",h:1,steps:["Go through the comments link file.","Apply each comment."],pro:[["Affected questions","Check every question the change could affect, not only the flagged ones."],["Remarks","Add a remark once a comment is applied."]]},
+{n:"IX",t:"Preloading",h:8,steps:["Preload respondent info from listings.","Preload screener info into recall.","Store the rotation assignment per serial."],pro:[["Respondent info from listings","After preloading, delete all downloaded files used for it."],["Screener info for recall","Use QA’s “Data for DP” data dump as the final data to preload. QA shares the link."],["Rotation","Use subject store to hold the rotation assignment per serial."]]},
+{n:"X",t:"Silent recording",h:1,steps:["Script the start and end of recording.","Script a restart of audio recording."],pro:[["Scope","Accounts identify all OEs, consent and specific questions. 2026: FULL audio."]]},
+{n:"XI",t:"Translations",h:8,steps:["Add the language."],pro:[["Timing","Allow 1 day once the Tagalog questionnaire is cleared."],["Language codes","Use these codes for all projects."]],codes:[["Tagalog","Default"],["English","en-AU"],["Cebuano","fil-PH"],["Hiligaynon","en"]]},
+{n:"XII",t:"Dummy data for DP",h:1,steps:["Generate dummy data for DP."],pro:[["Sample size","Run 3x the project’s total base."]]},
+{n:"XIII",t:"Production mode",h:1,steps:["Wait for clearance from DP, Field and Accounts.","Put the survey in production mode.","Email the team to notify them."],pro:[["Clearance","Only go live once DP, Field and Accounts have cleared."],["Notification email","Include the survey credentials to use in FW: survey name and final version."]]},
+{n:"+",t:"Advanced training",h:0,adv:1,steps:["Nested looping.","Generate links for distribution.","Apply quotas.","Send links by email blast."],pro:[["Distribution links","Generate a CAWI participant list instead of anonymous links. You control the list better: edit link expiration, assign and un-assign links, and monitor incompletes easily."]]}
+];
+var C=function(t,x){return '<span class="ch'+(x?' '+x:'')+'">'+t+'</span>'},AR='<span class="ar">→</span>';
+var W=function(){var o='<span class="wv">',h=[10,22,32,18,28,14,30,20,12,26,34,16];h.forEach(function(v){o+='<i style="height:'+v+'px"></i>'});return o+'</span>'};
+var Q=function(w){return '<span class="qb"><i style="width:'+w+'%"></i></span>'};
+var FIG=[
+["Questionnaire types",""],
+["Question list",C("Q1 · Single choice · <code>q1_gender</code>")+C("Q2 · Multi choice · <code>q2_brands</code>")+C("Q3 · Numeric · <code>q3_age</code> · code 99")+C("+ Add question","a")],
+["Rules and scripts",'<pre>'+esc("// Entrance rule for Q8\nif (ContainsOneOf(5, 1, 2)) {\n  FilterAnswersByAnswers(8, new Int32[]{5});\n  SetTextFormat(8, new Dvar[]{Answer(3)});\n}")+'</pre>'],
+["Randomization",C("Brand C")+AR+C("Brand A")+AR+C("Brand D")+AR+C("Brand B")+C("max 3 asked","p")],
+["Stimulus",'<span class="ph" style="width:90px;height:90px">200–250 px</span><span class="ph" style="width:90px;height:90px">200–250 px</span><span class="ph" style="width:240px;height:90px">Concept board 500–700 px</span>'],
+["Loop",C("Q4 · How many?")+AR+C("Iteration 1","a")+C("Iteration 2","a")+C("Iteration 3","a")],
+["Test credentials",C("User: <code>test_user</code>")+C("Password: <code>••••••</code>")+C("Comments link","a")],
+["Comments",C("#1 · Q5 wording")+C("#2 · Q8 filter")+C("Applied ✓ · remark added","a")],
+["Preload",C("Listing data")+AR+C("Subject store","a")+AR+C("Recall question")],
+["Recording",'<span class="ar" style="color:#c0392b">● REC</span>'+W()+C("Restart audio")],
+["Languages",C("Tagalog · Default","a")+C("English · en-AU")+C("Cebuano · fil-PH")+C("Hiligaynon · en")],
+["Dummy data",C("Base 100")+AR+C("×3 = 300 records","a")],
+["Go live",C("Draft")+AR+C("Production","a")+C("DP ✓ Field ✓ Accounts ✓","p")],
+["Quotas and links",'<span style="width:100%;display:grid;gap:8px">'+['Male 18–34','Female 18–34','Male 35–54'].map(function(l,i){return '<span style="display:flex;gap:10px;align-items:center;font-size:.85rem"><span style="width:110px">'+l+'</span>'+Q([80,45,20][i])+'</span>'}).join('')+'</span>']
+];
+var TYPES=[
+["UAI","Usage, Attitude and Image. A study that profiles a whole category: who uses it, how often and where (usage), why people choose or reject brands (attitude), and how each brand is perceived against the others (image).","Scripting note: expect awareness questions (spontaneous and aided), brand lists and rotations, and long answer lists."],
+["Concept-Product","A concept test shows an idea, such as a concept board, and measures appeal, uniqueness and purchase intent. A product test has respondents try the actual product and rate it.","Scripting note: concept boards are stimulus images sized 500–700 px (Stage V), and concepts or products are often randomized (Stage IV)."],
+["Tracking","The same questionnaire repeated in waves to measure how brand health or behavior changes over time.","Scripting note: use Multiple ADD, never Multiple UPDATE, so answer indexes stay aligned across all waves (Stage II protocol)."],
+["Polls","Short surveys that capture public opinion, such as preferences, approval or voting intention, at a single point in time from a sample of the population.","Scripting note: usually few questions, mostly single choice. Randomize option order where needed to avoid order bias (Stage IV)."],
+["Social studies","Research on social issues, attitudes and behavior, such as health, education or governance, often covering sensitive topics.","Scripting note: apply the consent and factuals template (Stage II), provide DK and Refused where needed, and check translations of the consent in each language (Stage XI)."],
+["Brand love","Measures how emotionally attached people are to a brand: affinity, passion, trust and loyalty, beyond simple awareness or usage.","Scripting note: usually brand lists with rating scales. Reuse an answer scale across questions (Stage II) and rotate brands (Stage IV)."],
+["HUT","Home Use Test. Respondents take a product home, use it in their normal setting for a set period, then give feedback on it.","Scripting note: often involves several contacts per respondent, so earlier answers may need to be preloaded for recall (Stage IX)."]
+];
+function typeBtns(){return TYPES.map(function(t,k){return '<button type="button" class="ch a" data-t="'+k+'" aria-pressed="false">'+t[0]+'</button>'}).join('')+'<div class="def" id="td" aria-live="polite"><p>Select a questionnaire type to see its definition.</p></div>'}
+function bindTypes(){var bs=pane.querySelectorAll('[data-t]'),d=document.getElementById('td');bs.forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';bs.forEach(function(x){x.setAttribute('aria-pressed','false')});if(on){d.innerHTML='<p>Select a questionnaire type to see its definition.</p>';return}b.setAttribute('aria-pressed','true');var t=TYPES[+b.dataset.t];d.innerHTML='<p><b>'+t[0]+'.</b> '+t[1]+'</p><p>'+t[2]+'</p>'}})}
+function fig(i){var f=FIG[i];if(i===0)f=[f[0],typeBtns()];return '<figure class="fig"><div class="tb"><i></i><i></i><i></i><b>'+f[0]+'</b></div><div class="bd">'+f[1]+'</div><figcaption>Illustrative mock-up for training. Replace with a SurveyToGo screenshot if you have one.</figcaption></figure>'}
+var cur=0,done={},rail=document.getElementById("rail"),pane=document.getElementById("pane");
+try{done=JSON.parse(localStorage.getItem("stgdone")||"{}")||{}}catch(e){done={}}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function save(){try{localStorage.setItem("stgdone",JSON.stringify(done))}catch(e){}}
+function renderRail(){
+rail.innerHTML=S.map(function(s,i){
+return '<li><button data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+(done[s.n]?' class="done"':'')+'><span class="no">'+s.n+'</span><span class="tt">'+esc(s.t)+'</span>'+(s.h?'<span class="hb" title="'+s.h+' hours"><i style="width:'+(s.h/40*100)+'%"></i></span>':'')+'</button></li>'}).join("");
+var hrs=0;S.forEach(function(s){if(done[s.n])hrs+=s.h});
+document.getElementById("hrs").textContent=hrs;
+document.getElementById("dys").textContent=hrs/8;
+document.getElementById("fill").style.width=(hrs/120*100)+"%";
+}
+function fnList(q){
+q=(q||"").toLowerCase();var g="",o="";
+FN.forEach(function(f){
+if(q&&(f[0]+f[1]+f[2]).toLowerCase().indexOf(q)<0)return;
+if(f[0]!==g){g=f[0];o+='<div class="grp">'+f[0]+'</div>'}
+o+='<div class="fn"><code class="sig">'+esc(f[1])+'</code><p>'+esc(f[2])+'</p></div>'});
+return o||'<p>No function matches that search.</p>'}
+function renderPane(){
+var s=S[cur],h='<h2>'+(s.adv?'':'Stage '+s.n+': ')+esc(s.t)+'</h2><div class="meta">';
+h+=s.h?'<span><b>'+s.h+' hours</b> · <b>'+s.h/8+' days</b></span>':'<span>After the 13 core stages</span>';
+h+='<button class="btn'+(done[s.n]?' on':'')+'" id="mark" aria-pressed="'+!!done[s.n]+'">'+(done[s.n]?'Completed':'Mark complete')+'</button></div>';
+h+=fig(cur)+'<h3>Workflow</h3><ol class="flow">'+s.steps.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ol>';
+if(s.ov){h+='<h3>SurveyToGo overview</h3><p>'+esc(s.ov)+'</p>'}
+if(s.ref){
+h+='<h3>Basic scripting operators</h3><div class="ops">'+OPS.map(function(o){return'<div><code>'+esc(o[0])+'</code>'+o[1]+'</div>'}).join("")+'</div>';
+h+='<h3>Function reference</h3><input class="search" id="q" type="search" placeholder="Search functions, for example filter or SetAnswer" aria-label="Search functions"><div id="fl">'+fnList()+'</div>'}
+if(s.pro){
+h+='<h3>Protocols</h3><ul class="pro">'+s.pro.map(function(p){return'<li><strong>'+esc(p[0])+'.</strong> '+esc(p[1])+'</li>'}).join("")+'</ul>'}
+if(s.codes){h+='<div class="tbl"><table><tr><th>Language</th><th>Code</th></tr>'+s.codes.map(function(c){return'<tr><td>'+c[0]+'</td><td><code>'+c[1]+'</code></td></tr>'}).join("")+'</table></div>'}
+h+='<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled style="opacity:.4;cursor:default"')+'>Previous stage</button><button class="btn" id="next"'+(cur<S.length-1?'':' disabled style="opacity:.4;cursor:default"')+'>Next stage</button></div>';
+pane.innerHTML=h;
+if(cur===0)bindTypes();
+var q=document.getElementById("q");if(q)q.oninput=function(){document.getElementById("fl").innerHTML=fnList(q.value)};
+document.getElementById("mark").onclick=function(){if(done[s.n])delete done[s.n];else done[s.n]=1;save();renderRail();renderPane()};
+document.getElementById("prev").onclick=function(){go(cur-1)};
+document.getElementById("next").onclick=function(){go(cur+1)};
+}
+function go(i){if(i<0||i>=S.length)return;cur=i;renderRail();renderPane();var r=rail.querySelector('[aria-current="true"]');if(r&&r.scrollIntoView)r.scrollIntoView({block:"nearest",inline:"nearest"});
+try{if(location.hash!=="#s"+i)history.replaceState(null,"","#s"+i)}catch(e){}
+if(window.innerWidth<=820)pane.scrollIntoView({block:"start"})}
+rail.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(+b.dataset.i)});
+var m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]<S.length)cur=+m[1];
+renderRail();renderPane();
+</script>
+</body>
+</html>
